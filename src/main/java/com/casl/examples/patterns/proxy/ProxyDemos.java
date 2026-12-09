@@ -24,6 +24,7 @@ public final class ProxyDemos {
     private ProxyDemos() {
     }
 
+    // Jr: el proxy demora la creación de RealImage hasta la primera llamada a display().
     public static final class Junior implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
@@ -46,6 +47,7 @@ public final class ProxyDemos {
         }
     }
 
+    // Senior controla el acceso conservando la interfaz Image; el booleano solo simplifica esta demo.
     public static final class Senior implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
@@ -66,12 +68,13 @@ public final class ProxyDemos {
         }
     }
 
+    // Error común: si el consumidor puede obtener el objeto real, puede saltarse cualquier control del proxy.
     public static final class CommonMistake implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
             Image target = new RealImage("privado.jpg");
             boolean authorized = false;
-            output.println("Error: cliente puede omitir el control y acceder al objeto = " + target.display()
+            output.println("Error: cliente puede omitir el control y acceder al objeto = " + target.display() // Línea del error: se llama al objeto real, no al proxy.
                     + " (autorizado=" + authorized + ")");
         }
     }

@@ -37,7 +37,7 @@ public final class ConfigServerRuntime {
                 "spring.cloud.config.enabled", "true",
                 "spring.cloud.config.name", "catalog-client",
                 "spring.cloud.config.profile", "demo",
-                "spring.config.import", "configserver:http://127.0.0.1:" + serverPort,
+                "spring.config.import", "configserver:http://127.0.0.1:" + serverPort, // Si se omite esta propiedad, el cliente no solicita la configuración remota.
                 "spring.cloud.config.fail-fast", "true",
                 "spring.cloud.config.request-connect-timeout", "2000",
                 "spring.cloud.config.request-read-timeout", "3000",

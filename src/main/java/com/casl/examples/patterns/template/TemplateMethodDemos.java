@@ -20,6 +20,7 @@ public final class TemplateMethodDemos {
     private TemplateMethodDemos() {
     }
 
+    // Jr: usa el esqueleto común y solo define el formato que cambia entre reportes.
     public static final class Junior implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
@@ -32,6 +33,7 @@ public final class TemplateMethodDemos {
         }
     }
 
+    // Senior personaliza un hook de validación sin reemplazar el orden protegido por generate().
     public static final class Senior implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
@@ -50,12 +52,13 @@ public final class TemplateMethodDemos {
         }
     }
 
+    // Error común: ofrecer otro método que salta el paso validate() del algoritmo común.
     public static final class CommonMistake implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
             class UnsafeReport extends ReportGenerator {
                 String generateUnsafely() {
-                    return format();
+                    return format(); // Línea del error: se omite validate() y solo se ejecuta el formato.
                 }
 
                 String format() {

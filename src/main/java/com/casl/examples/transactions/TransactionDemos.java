@@ -8,6 +8,7 @@ public final class TransactionDemos {
     private TransactionDemos() {
     }
 
+    // Jr: guarda una cuenta en una transacción y observa el commit al finalizar la llamada.
     public static final class Junior implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
@@ -16,6 +17,7 @@ public final class TransactionDemos {
         }
     }
 
+    // Senior provoca una excepción después de persistir y comprueba que Spring revierte el cambio.
     public static final class Senior implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
@@ -29,12 +31,13 @@ public final class TransactionDemos {
         }
     }
 
+    // Error común: la llamada a un método transaccional desde la misma instancia evita el proxy de Spring.
     public static final class CommonMistake implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
             withService(service -> {
                 try {
-                    service.saveThroughSelfInvocation(3, "sin proxy");
+                    service.saveThroughSelfInvocation(3, "sin proxy"); // Esta llamada alcanza el caso explicado en AccountService, líneas 31-32.
                 } catch (RuntimeException exception) {
                     output.println("Error común de self-invocation: " + exception.getClass().getSimpleName());
                 }

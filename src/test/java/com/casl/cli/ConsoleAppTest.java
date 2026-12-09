@@ -40,7 +40,7 @@ class ConsoleAppTest {
         String text = bytes.toString(StandardCharsets.UTF_8);
         assertTrue(text.contains("docs/patterns/singleton.md"));
         assertTrue(text.contains("Singleton eager"));
-        assertTrue(text.contains("Cuándo usarlo y cuándo evitarlo"));
+        assertTrue(text.contains("Cuándo usarlo o evitarlo"));
         assertTrue(text.contains("public final class JuniorSingletonDemo"));
         assertTrue(text.contains("private static final JuniorSingletonDemo INSTANCE"));
     }

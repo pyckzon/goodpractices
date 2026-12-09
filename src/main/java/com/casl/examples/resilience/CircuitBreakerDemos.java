@@ -8,6 +8,7 @@ public final class CircuitBreakerDemos {
     private CircuitBreakerDemos() {
     }
 
+    // Jr: una regla sencilla abre el circuito al alcanzar el umbral de fallos.
     public static final class Junior implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
@@ -18,6 +19,7 @@ public final class CircuitBreakerDemos {
         }
     }
 
+    // Senior modela CLOSED, OPEN y HALF_OPEN para probar recuperación antes de permitir todo el tráfico.
     public static final class Senior implements ExampleDemo {
         private enum State {
             CLOSED,
@@ -60,12 +62,13 @@ public final class CircuitBreakerDemos {
         }
     }
 
+    // Error común: mantener OPEN como dato pero no consultarlo antes de llamar a la dependencia.
     public static final class CommonMistake implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
             boolean open = true;
             int callsToDependency = 0;
-            callsToDependency++;
+            callsToDependency++; // Línea del error: se llama de nuevo aunque el circuito ya está OPEN.
             output.println("Error: caller ignora OPEN y sigue llamando a dependencia = "
                     + callsToDependency + " (open=" + open + ")");
         }

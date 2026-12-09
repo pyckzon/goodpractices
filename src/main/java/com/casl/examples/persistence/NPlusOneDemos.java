@@ -12,6 +12,7 @@ public final class NPlusOneDemos {
     private NPlusOneDemos() {
     }
 
+    // Jr: carga autores y luego accede a cada colección lazy para mostrar el patrón N+1.
     public static final class Junior implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
@@ -19,6 +20,7 @@ public final class NPlusOneDemos {
         }
     }
 
+    // Senior usa fetch join para pedir autores y libros en una consulta apropiada a este caso.
     public static final class Senior implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
@@ -26,10 +28,11 @@ public final class NPlusOneDemos {
         }
     }
 
+    // Error común: repetir la carga lazy por autor; las estadísticas muestran el costo en consultas.
     public static final class CommonMistake implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
-            runQuery(output, false, true);
+            runQuery(output, false, true); // Error: conserva la carga N+1; la consulta y el acceso lazy están en AuthorQueryService.countBooksNaively.
         }
     }
 

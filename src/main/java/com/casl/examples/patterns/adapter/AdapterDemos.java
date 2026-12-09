@@ -18,6 +18,7 @@ public final class AdapterDemos {
     private AdapterDemos() {
     }
 
+    // Jr: una función pequeña traduce la medida; el cliente sigue viendo cómo se adapta.
     public static final class Junior implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
@@ -27,6 +28,7 @@ public final class AdapterDemos {
         }
     }
 
+    // Senior encapsula la traducción en un objeto que cumple la interfaz CelsiusSensor.
     public static final class Senior implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
@@ -46,11 +48,12 @@ public final class AdapterDemos {
         }
     }
 
+    // Error común: el consumidor recibe la API Fahrenheit original en vez de la interfaz esperada.
     public static final class CommonMistake implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
             LegacyFahrenheitSensor legacy = new LegacyFahrenheitSensor(77);
-            output.println("Error: se expone el contrato antiguo al cliente, sin adaptación = "
+            output.println("Error: se expone el contrato antiguo al cliente, sin adaptación = " // Línea del error: el cliente recibe grados Fahrenheit, no Celsius.
                     + legacy.readFahrenheit() + " °F");
         }
     }

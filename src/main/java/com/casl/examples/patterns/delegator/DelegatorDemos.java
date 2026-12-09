@@ -18,6 +18,7 @@ public final class DelegatorDemos {
     private DelegatorDemos() {
     }
 
+    // Jr: el servicio reenvía la solicitud al objeto que sabe imprimirla.
     public static final class Junior implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
@@ -32,6 +33,7 @@ public final class DelegatorDemos {
         }
     }
 
+    // Senior recibe el colaborador y añade auditoría antes de delegar, facilitando sustituciones.
     public static final class Senior implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
@@ -50,6 +52,7 @@ public final class DelegatorDemos {
         }
     }
 
+    // Error común: guardar un delegado sin invocarlo deja la responsabilidad sin cumplir.
     public static final class CommonMistake implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
@@ -57,7 +60,7 @@ public final class DelegatorDemos {
                 private final Printer delegate = new ConsolePrinter();
 
                 public String print(String text) {
-                    return "delegación incompleta: " + text;
+                    return "delegación incompleta: " + text; // Error: retorna sin llamar a delegate.print(text).
                 }
             }
             output.println("Error: el objeto delegado nunca se invoca = " + new BrokenPrinter().print("reporte"));

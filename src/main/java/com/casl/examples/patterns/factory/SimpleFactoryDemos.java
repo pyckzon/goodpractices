@@ -26,6 +26,7 @@ public final class SimpleFactoryDemos {
     private SimpleFactoryDemos() {
     }
 
+    // Jr: una condición centraliza dos opciones y evita repartir la creación entre clientes.
     public static final class Junior implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
@@ -35,6 +36,7 @@ public final class SimpleFactoryDemos {
         }
     }
 
+    // Senior registra funciones creadoras para agregar opciones sin ampliar una cadena de condiciones.
     public static final class Senior implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
@@ -47,6 +49,7 @@ public final class SimpleFactoryDemos {
         }
     }
 
+    // Error común: devolver null para un tipo desconocido oculta el problema hasta que alguien use el resultado.
     public static final class CommonMistake implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
@@ -54,7 +57,7 @@ public final class SimpleFactoryDemos {
             Sender sender = switch (type) {
                 case "email" -> new EmailSender();
                 case "sms" -> new SmsSender();
-                default -> null;
+                default -> null; // Línea del error: el llamador recibe null y el fallo aparece lejos de esta selección.
             };
             output.println("Error: tipo desconocido produce un resultado nulo = " + (sender == null));
         }

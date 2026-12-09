@@ -16,6 +16,7 @@ public final class ObservabilityDemos {
     private ObservabilityDemos() {
     }
 
+    // Jr: una observación registra una operación y permite ver las señales generadas.
     public static final class Junior implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
@@ -31,6 +32,7 @@ public final class ObservabilityDemos {
         }
     }
 
+    // Senior agrega una observación hija y reutiliza el mismo ID para relacionarla con la solicitud padre.
     public static final class Senior implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
@@ -48,6 +50,7 @@ public final class ObservabilityDemos {
         }
     }
 
+    // Error común: cada salto crea un ID distinto y rompe la relación entre las partes de una misma solicitud.
     public static final class CommonMistake implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
@@ -57,7 +60,7 @@ public final class ObservabilityDemos {
                 ObservationRegistry registry = telemetry.registry();
                 observe(registry, "catalog.request", "trace-request-001", () -> {
                 });
-                observe(registry, "catalog.repository.read", "trace-database-999", () -> {
+                observe(registry, "catalog.repository.read", "trace-database-999", () -> { // Error: debe conservar trace-request-001 de la línea anterior.
                 });
                 report(output, meters, telemetry.exporter());
             } finally {

@@ -8,6 +8,7 @@ public final class FacadeDemos {
     private FacadeDemos() {
     }
 
+    // Jr: el facade coordina proyector y reproductor en una operación fácil de recordar.
     public static final class Junior implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
@@ -33,6 +34,7 @@ public final class FacadeDemos {
         }
     }
 
+    // Senior recibe operaciones por contrato para variar colaboradores sin cambiar el flujo watch().
     public static final class Senior implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
@@ -57,10 +59,11 @@ public final class FacadeDemos {
         }
     }
 
+    // Error común: describir un facade que reexpone cada subsistema sin ofrecer una tarea de alto nivel.
     public static final class CommonMistake implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
-            output.println("Error: un facade que expone cada subsistema solo traslada complejidad al cliente");
+            output.println("Error: un facade que expone cada subsistema solo traslada complejidad al cliente"); // Esta línea describe el mal diseño; no inicia un subsistema real.
         }
     }
 }

@@ -27,7 +27,7 @@ public class AuthorQueryService {
         List<AuthorEntity> authors = entityManager.createQuery(
                 "select author from AuthorEntity author order by author.id", AuthorEntity.class
         ).getResultList();
-        return authors.stream().mapToInt(author -> author.getBooks().size()).sum();
+        return authors.stream().mapToInt(author -> author.getBooks().size()).sum(); // Error didáctico: cada colección lazy puede disparar otra consulta (N+1).
     }
 
     @Transactional(readOnly = true)

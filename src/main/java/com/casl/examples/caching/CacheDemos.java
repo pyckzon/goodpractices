@@ -11,6 +11,7 @@ public final class CacheDemos {
     private CacheDemos() {
     }
 
+    // Jr: un mapa simple deja visible cómo se guarda y reutiliza un resultado.
     public static final class Junior implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
@@ -21,6 +22,7 @@ public final class CacheDemos {
         }
     }
 
+    // Senior amplía el ejemplo Jr con vencimiento y límite para controlar datos viejos y crecimiento.
     public static final class Senior implements ExampleDemo {
         private record Entry(String value, long expiresAt) {
         }
@@ -42,12 +44,13 @@ public final class CacheDemos {
         }
     }
 
+    // Error común: conservar el valor aunque cambie la fuente y no exista invalidación.
     public static final class CommonMistake implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
             Map<String, String> cache = new java.util.HashMap<>();
             cache.put("price", "10");
-            String databaseValue = "12";
+            String databaseValue = "12"; // Error: cambia el origen, pero el valor "10" sigue en la caché.
             output.println("Error: dato cacheado queda obsoleto tras actualizar origen (cache="
                     + cache.get("price") + ", origen=" + databaseValue + ")");
         }
