@@ -1,6 +1,6 @@
 # Caché local
 
-## Qué significa
+## Contexto: situación y problema que resuelve
 Una caché es un lugar donde guardamos temporalmente un resultado para no volver a calcularlo o pedirlo a la base de datos cada vez. Si se busca una clave y el resultado ya está guardado, hay un **acierto**; si no está, hay un **fallo de caché** y la aplicación debe obtenerlo de su fuente y guardarlo.
 
 Por ejemplo, una tienda puede guardar por un rato la descripción de un producto que muchas personas consultan. La caché reduce trabajo, pero no se convierte automáticamente en la fuente oficial: la base de datos sigue siendo la que tiene el dato definitivo.

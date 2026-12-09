@@ -1,6 +1,6 @@
 # Chain of Responsibility
 
-## Qué significa
+## Contexto: situación y problema que resuelve
 Chain of Responsibility (cadena de responsabilidad) pasa una solicitud por una serie de manejadores. Cada uno decide si puede resolverla; si no, la envía al siguiente. Un ejemplo cotidiano es una solicitud de soporte que empieza con una persona de primer nivel y escala a alguien con más permisos si hace falta.
 
 El emisor de la solicitud no necesita conocer de antemano qué manejador la resolverá.

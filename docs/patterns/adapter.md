@@ -1,6 +1,6 @@
 # Adapter
 
-## Qué significa
+## Contexto: situación y problema que resuelve
 Adapter (adaptador) traduce una interfaz que ya existe a otra que el cliente espera. Es parecido a un adaptador de enchufe: el aparato conserva su enchufe original y el adaptador lo conecta al formato disponible.
 
 En el ejemplo, el sensor antiguo entrega grados Fahrenheit, pero la aplicación quiere leer Celsius. El adaptador hace la conversión y ofrece el contrato `CelsiusSensor`.

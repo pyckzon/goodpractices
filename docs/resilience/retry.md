@@ -1,6 +1,6 @@
 # Retry
 
-## Qué significa
+## Contexto: situación y problema que resuelve
 Retry significa intentar de nuevo una operación que falló. Puede ayudar si el fallo fue temporal, por ejemplo una conexión interrumpida por un instante. No arregla una contraseña incorrecta, una petición inválida ni un servicio permanentemente caído.
 
 Cada reintento agrega trabajo. Por eso se necesita un máximo de intentos y, normalmente, una pausa creciente (**backoff**) para no presionar todavía más una dependencia que ya está fallando.

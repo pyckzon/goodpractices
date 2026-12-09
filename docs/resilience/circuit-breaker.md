@@ -1,6 +1,6 @@
 # Circuit breaker
 
-## Qué significa
+## Contexto: situación y problema que resuelve
 Un circuit breaker (interruptor automático) protege una aplicación cuando otra dependencia falla repetidamente. En vez de seguir enviando llamadas que probablemente también fallarán, abre el circuito y las rechaza o desvía durante un tiempo.
 
 Suele describirse con tres estados: **CLOSED** permite llamadas y registra resultados; **OPEN** bloquea llamadas; **HALF_OPEN** deja pasar unas pocas pruebas para saber si la dependencia se recuperó.

@@ -1,6 +1,6 @@
 # Observer
 
-## Qué significa
+## Contexto: situación y problema que resuelve
 Observer (observador) permite que varios objetos se suscriban a un publicador. Cuando ocurre un evento, como “pedido creado”, el publicador avisa a los observadores registrados sin necesitar conocer los detalles de cada uno.
 
 Se parece a una lista de notificaciones: el publicador anuncia el cambio y cada suscriptor decide qué hacer con él.

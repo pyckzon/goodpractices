@@ -1,6 +1,6 @@
 # Composición
 
-## Qué significa
+## Contexto: situación y problema que resuelve
 Componer es construir un objeto usando otros objetos como colaboradores. En vez de decir “mi clase es una clase de este otro tipo” mediante herencia, decimos “mi clase tiene una parte que hace este trabajo”. Por ejemplo, un auto **tiene** un motor y puede pedirle que arranque.
 
 La composición ayuda a dividir responsabilidades y a cambiar una parte sin tener que reescribir todo el objeto que la usa.

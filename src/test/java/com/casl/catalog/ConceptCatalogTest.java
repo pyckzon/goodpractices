@@ -39,9 +39,18 @@ class ConceptCatalogTest {
             Path documentation = Path.of(concept.documentationPath());
             assertTrue(Files.isRegularFile(documentation), concept.name() + " no tiene ficha");
             String markdown = Files.readString(documentation);
+            int contextSection = markdown.indexOf("## Contexto: situación y problema que resuelve");
+            int comparisonSection = markdown.indexOf("## Cómo comparar las variantes");
+            int variantsSection = markdown.indexOf("## Variantes");
+            assertTrue(contextSection >= 0 && contextSection < comparisonSection
+                            && comparisonSection < variantsSection,
+                    concept.name() + " debe presentar primero el contexto y luego sus variantes");
             assertTrue(markdown.contains("**Jr:**"), concept.name() + " no documenta Jr");
             assertTrue(markdown.contains("**Senior:**"), concept.name() + " no documenta Senior");
             assertTrue(markdown.contains("**Error común:**"), concept.name() + " no documenta el error común");
+            assertEquals(java.util.List.of(Perspective.JR, Perspective.SENIOR, Perspective.COMMON_MISTAKE),
+                    concept.variants().stream().map(ExampleVariant::perspective).toList(),
+                    concept.name() + " debe ofrecer Jr, Senior y error común en ese orden");
 
             Matcher matcher = javaLink.matcher(markdown);
             int links = 0;

@@ -1,6 +1,6 @@
 # Proxy
 
-## Qué significa
+## Contexto: situación y problema que resuelve
 Proxy (intermediario) es un objeto que ofrece la misma interfaz que otro objeto y controla cómo se accede a él. Puede retrasar la creación del objeto real hasta que haga falta o aplicar una comprobación antes de permitir una operación.
 
 La clave es que el cliente use el proxy como si fuera el objeto real, sin tener que cambiar su forma de llamar al método.

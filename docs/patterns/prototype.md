@@ -1,6 +1,6 @@
 # Prototype
 
-## Qué significa
+## Contexto: situación y problema que resuelve
 Prototype (prototipo) crea un objeto nuevo copiando otro objeto que ya existe. Puede ser práctico cuando un objeto parte de una configuración común que luego se modifica.
 
 Al copiar, importa saber si también se copian los objetos internos. Una **copia superficial** crea un objeto exterior nuevo pero puede compartir sus listas; una **copia profunda** crea copias independientes de los objetos mutables internos que se necesitan.

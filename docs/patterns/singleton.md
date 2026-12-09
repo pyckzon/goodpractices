@@ -1,6 +1,6 @@
 # Singleton
 
-## Qué significa
+## Contexto: situación y problema que resuelve
 Singleton (instancia única) intenta asegurar que una clase tenga una sola instancia dentro de una aplicación Java y ofrece una forma conocida de obtenerla. Una analogía sería una única configuración compartida dentro de un programa, aunque para configuración normalmente hay alternativas más fáciles de probar.
 
 El alcance importa: un Singleton estático suele ser único **por proceso/JVM**, no por todos los servidores de un sistema distribuido.

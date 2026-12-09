@@ -1,6 +1,6 @@
 # goodpractices
 
-Explora conceptos de POO, patrones y prácticas de backend mediante una CLI. Las fichas explican cada idea con lenguaje sencillo, ejemplos y criterios de uso o evitación; el código comenta qué distingue las perspectivas Jr y Senior y señala la línea del error común. Senior no significa automáticamente mejor ni es una recomendación universal para producción.
+Explora conceptos de POO, patrones y prácticas de backend mediante una CLI. La ficha contextual aparece antes del menú, que ofrece el código en orden Jr, Senior y error común; las fichas y los comentarios explican por qué ese último caso falla. Senior no significa automáticamente mejor ni es una recomendación universal para producción.
 
 ## Ejecutar
 

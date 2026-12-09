@@ -1,6 +1,6 @@
 # Spring Cloud Config Server local
 
-## Qué significa
+## Contexto: situación y problema que resuelve
 Spring Cloud Config centraliza propiedades de configuración y permite que distintas aplicaciones cliente las lean al arrancar. Una propiedad es un valor que cambia según el entorno, como el nombre visible de una función o el nivel de logs. El servidor obtiene esos valores de un repositorio configurado; no es, por sí mismo, una bóveda para secretos.
 
 En esta demo el servidor y el cliente se inician localmente. El cliente importa la configuración remota con `spring.config.import`, lee una propiedad de ejemplo y ambos contextos se cierran al terminar.

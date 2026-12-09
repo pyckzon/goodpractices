@@ -1,6 +1,6 @@
 # Encapsulación
 
-## Qué significa
+## Contexto: situación y problema que resuelve
 La encapsulación consiste en proteger los datos internos de un objeto y permitir cambios mediante operaciones que mantienen sus reglas. Una cuenta, por ejemplo, puede guardar su saldo de forma privada y ofrecer un método para depositar dinero, en lugar de dejar que cualquier código escriba cualquier número.
 
 Una regla que siempre debe cumplirse se llama **invariante**. En una cuenta, “el saldo no puede ser negativo” podría ser una de esas reglas.

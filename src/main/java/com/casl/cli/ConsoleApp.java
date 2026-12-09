@@ -3,6 +3,7 @@ package com.casl.cli;
 import com.casl.catalog.Concept;
 import com.casl.catalog.ConceptCatalog;
 import com.casl.catalog.ExampleVariant;
+import com.casl.catalog.Perspective;
 
 import java.io.IOException;
 import java.io.PrintStream;
@@ -21,13 +22,20 @@ public final class ConsoleApp {
     private final PrintStream output;
     private final Path projectRoot;
     private final VariantSourceReader sourceReader;
+    private final ConsoleRenderer renderer;
 
     public ConsoleApp(ConceptCatalog catalog, Scanner input, PrintStream output, Path projectRoot) {
+        this(catalog, input, output, projectRoot, false);
+    }
+
+    public ConsoleApp(ConceptCatalog catalog, Scanner input, PrintStream output, Path projectRoot,
+                      boolean colorsEnabled) {
         this.catalog = Objects.requireNonNull(catalog, "catalog");
         this.input = Objects.requireNonNull(input, "input");
         this.output = Objects.requireNonNull(output, "output");
         this.projectRoot = Objects.requireNonNull(projectRoot, "projectRoot");
         this.sourceReader = new VariantSourceReader(projectRoot);
+        this.renderer = new ConsoleRenderer(colorsEnabled);
     }
 
     public void run() {
@@ -40,7 +48,7 @@ public final class ConsoleApp {
         List<String> categories = List.copyOf(conceptsByCategory.keySet());
 
         while (true) {
-            output.println("\n=== Categorías de ejemplos Java ===");
+            output.println("\n" + renderer.heading("=== Categorías de ejemplos Java ==="));
             for (int i = 0; i < categories.size(); i++) {
                 String category = categories.get(i);
                 int conceptCount = conceptsByCategory.get(category).size();
@@ -65,7 +73,7 @@ public final class ConsoleApp {
 
     private void browseCategory(String category, List<Concept> concepts) {
         while (true) {
-            output.printf("\n=== %s ===%n", category);
+            output.printf("\n%s%n", renderer.heading("=== " + category + " ==="));
             for (int i = 0; i < concepts.size(); i++) {
                 output.printf("%d. %s%n", i + 1, concepts.get(i).name());
             }
@@ -84,14 +92,17 @@ public final class ConsoleApp {
     }
 
     private void browse(Concept concept) {
-        output.printf("\n%s%n%s%n", concept.name(), concept.summary());
+        output.printf("\n%s%n%s%n", renderer.heading(concept.name()), concept.summary());
         showDocumentation(concept);
 
         while (true) {
             output.println("Variantes:");
             for (int i = 0; i < concept.variants().size(); i++) {
                 ExampleVariant variant = concept.variants().get(i);
-                output.printf("%d. %s — %s%n", i + 1, variant.perspective().label(), variant.description());
+                String description = variant.perspective() == Perspective.COMMON_MISTAKE
+                        ? "Ver el código y después la explicación"
+                        : variant.description();
+                output.printf("%d. %s — %s%n", i + 1, variant.perspective().label(), description);
             }
             output.println("0. Volver a categoría");
 
@@ -108,13 +119,19 @@ public final class ConsoleApp {
     }
 
     private void browseVariant(Concept concept, ExampleVariant variant) {
-        output.printf("\n=== Código fuente: %s — %s ===%n", concept.name(), variant.perspective().label());
+        output.printf("\n%s%n", renderer.variantHeading(
+                "=== Código fuente: " + concept.name() + " — " + variant.perspective().label() + " ===",
+                variant.perspective()
+        ));
         try {
-            output.println(sourceReader.readSource(concept, variant));
+            output.println(renderer.source(sourceReader.readSource(concept, variant), variant.perspective()));
         } catch (IOException exception) {
             output.println("No fue posible leer el código fuente: " + exception.getMessage());
         }
         output.println("--- Fin del código fuente ---");
+        if (variant.perspective() == Perspective.COMMON_MISTAKE) {
+            showCommonMistakes(concept);
+        }
 
         while (true) {
             output.println("1. Ejecutar demo");
@@ -138,12 +155,52 @@ public final class ConsoleApp {
         try {
             if (Files.isRegularFile(documentation)) {
                 output.println("--- Contenido de la ficha ---");
-                output.println(Files.readString(documentation));
+                output.println(renderer.markdown(documentationBeforeMistakes(Files.readString(documentation))));
                 output.println("--- Fin de la ficha ---");
             }
         } catch (IOException exception) {
             output.println("No fue posible leer la ficha; consulta la ruta indicada.");
         }
+    }
+
+    private void showCommonMistakes(Concept concept) {
+        Path documentation = projectRoot.resolve(concept.documentationPath()).normalize();
+        try {
+            if (Files.isRegularFile(documentation)) {
+                String errors = section(Files.readString(documentation), "## Errores comunes");
+                if (!errors.isBlank()) {
+                    output.println("--- Explicación de errores comunes ---");
+                    output.println(renderer.markdown(errors));
+                    output.println("--- Fin de la explicación ---");
+                }
+            }
+        } catch (IOException exception) {
+            output.println("No fue posible leer la explicación de errores: " + exception.getMessage());
+        }
+    }
+
+    private String documentationBeforeMistakes(String markdown) {
+        String withoutErrors = markdown;
+        int errorsStart = markdown.indexOf("## Errores comunes");
+        if (errorsStart >= 0) {
+            int nextSection = markdown.indexOf("\n## ", errorsStart + "## Errores comunes".length());
+            withoutErrors = nextSection < 0
+                    ? markdown.substring(0, errorsStart)
+                    : markdown.substring(0, errorsStart) + markdown.substring(nextSection + 1);
+        }
+        return withoutErrors.lines()
+                .filter(line -> !line.stripLeading().startsWith("- **Error común:**"))
+                .collect(Collectors.joining("\n"));
+    }
+
+    private String section(String markdown, String heading) {
+        int sectionStart = markdown.indexOf(heading);
+        if (sectionStart < 0) {
+            return "";
+        }
+        int contentStart = sectionStart + heading.length();
+        int nextSection = markdown.indexOf("\n## ", contentStart);
+        return markdown.substring(sectionStart, nextSection < 0 ? markdown.length() : nextSection).strip();
     }
 
     private Integer readSelection(String prompt, int maximum) {

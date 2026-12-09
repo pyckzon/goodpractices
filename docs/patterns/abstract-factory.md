@@ -1,6 +1,6 @@
 # Abstract Factory
 
-## Qué significa
+## Contexto: situación y problema que resuelve
 Abstract Factory crea una **familia de objetos que trabajan juntos**. En el ejemplo, la familia Windows tiene un botón y una casilla Windows; la familia Mac tiene ambos componentes Mac. El cliente pide cada producto a la misma fábrica, en vez de construir clases concretas por su cuenta.
 
 La idea se parece a elegir un conjunto completo de piezas compatibles: si se cambia la familia, se cambia la fábrica que las crea.

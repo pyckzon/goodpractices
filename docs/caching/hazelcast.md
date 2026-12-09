@@ -1,6 +1,6 @@
 # Hazelcast embebido
 
-## Qué significa
+## Contexto: situación y problema que resuelve
 Hazelcast ofrece estructuras de datos —por ejemplo, mapas— que pueden compartirse entre miembros de un clúster. Un **miembro** es un proceso que participa en ese clúster. En esta demo el miembro corre dentro de la misma aplicación Java y solo se comunica por la interfaz local del equipo; por eso sirve para aprender la API, pero no prueba un clúster distribuido real.
 
 Piensa en una pizarra compartida por varias instancias: cada una puede leer o escribir valores, pero hay que decidir qué ocurre si una instancia se desconecta o dos cambian el mismo dato.

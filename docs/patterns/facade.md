@@ -1,6 +1,6 @@
 # Facade
 
-## Qué significa
+## Contexto: situación y problema que resuelve
 Facade (fachada) ofrece una operación sencilla que coordina varias partes internas. En el ejemplo de cine en casa, el cliente quiere “ver una película”; el facade enciende el proyector y luego inicia el reproductor.
 
 La fachada reduce el trabajo que el cliente debe conocer, pero no tiene que eliminar el acceso directo a los subsistemas cuando otro caso realmente lo necesita.

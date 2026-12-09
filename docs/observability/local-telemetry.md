@@ -1,6 +1,6 @@
 # Observabilidad local
 
-## Qué significa
+## Contexto: situación y problema que resuelve
 La observabilidad ayuda a entender qué está pasando dentro de una aplicación mirando las señales que produce. En esta demo se muestran **métricas** (contadores agregados) y **spans** (eventos con duración y relación entre operaciones). Micrometer conecta esas señales con el código Spring; el exportador solo las guarda en memoria y no las envía a Internet.
 
 Imagina una solicitud que pasa por un controlador y luego consulta un repositorio. Una traza permite relacionar esos pasos; una métrica puede contar cuántas consultas ocurrieron sin guardar los detalles de cada persona.

@@ -1,6 +1,6 @@
 # Delegator
 
-## Qué significa
+## Contexto: situación y problema que resuelve
 La delegación ocurre cuando un objeto recibe una solicitud y le pasa el trabajo a otro objeto que sabe hacerlo. En el ejemplo, `PrintingService` recibe texto y lo reenvía a `ConsolePrinter`.
 
 Se presenta como una técnica o patrón de diseño de delegación; no es uno de los patrones GoF clásicos.

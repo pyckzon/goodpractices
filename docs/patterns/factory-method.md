@@ -1,6 +1,6 @@
 # Factory Method
 
-## Qué significa
+## Contexto: situación y problema que resuelve
 Factory Method (método de fábrica) deja que una subclase decida qué objeto crear. La clase base conserva un flujo de trabajo común y llama a un método de creación; cada creador concreto devuelve el producto que necesita.
 
 En el ejemplo, `Dialog.render()` siempre dibuja un botón, pero `createButton()` permite elegir qué tipo de botón aparece. El flujo no necesita conocer la clase concreta del botón.

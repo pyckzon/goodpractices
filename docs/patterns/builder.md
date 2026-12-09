@@ -1,6 +1,6 @@
 # Builder
 
-## Qué significa
+## Contexto: situación y problema que resuelve
 Builder (constructor paso a paso) ayuda a crear un objeto cuando tiene varias opciones. En vez de pasar muchos valores seguidos —donde es fácil confundir el orden— se indican las opciones por nombre y al final se construye el objeto.
 
 La demo crea un reporte con título, formato y compresión. El builder también puede revisar que el reporte cumpla sus reglas antes de entregarlo.

@@ -1,6 +1,6 @@
 # `@Transactional`
 
-## Qué significa
+## Contexto: situación y problema que resuelve
 Una transacción agrupa cambios que deben confirmarse juntos. En una transferencia bancaria, por ejemplo, se descuenta dinero de una cuenta y se agrega a otra; si falla el segundo paso, normalmente no queremos conservar solo el primero.
 
 En Spring, `@Transactional` marca una llamada para que el framework abra y cierre una transacción alrededor de ella. El **commit** confirma los cambios; el **rollback** los revierte. Spring suele aplicar esta regla mediante un proxy que envuelve al servicio.

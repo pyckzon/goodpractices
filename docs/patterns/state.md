@@ -1,6 +1,6 @@
 # State
 
-## Qué significa
+## Contexto: situación y problema que resuelve
 State (estado) representa las distintas situaciones en que puede estar un objeto y qué acciones son válidas en cada una. Una orden, por ejemplo, puede estar pendiente o pagada; pagar una orden pendiente cambia su estado, mientras que pagarla otra vez no debería crear una transición nueva.
 
 El patrón permite mover reglas de cada estado a objetos separados en vez de acumular muchos `if` dentro del objeto principal.

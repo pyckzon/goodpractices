@@ -1,6 +1,6 @@
 # Fábrica simple
 
-## Qué significa
+## Contexto: situación y problema que resuelve
 Una fábrica simple concentra en un lugar la decisión de qué implementación crear. Por ejemplo, si el cliente pide “email”, la fábrica devuelve un emisor de correo; si pide “sms”, devuelve uno de mensajes de texto.
 
 Es una técnica común de programación, no un patrón GoF formal. A diferencia de Factory Method, no requiere una jerarquía de creadores; a diferencia de Abstract Factory, no necesariamente crea familias de objetos.

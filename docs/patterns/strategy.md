@@ -1,6 +1,6 @@
 # Strategy
 
-## Qué significa
+## Contexto: situación y problema que resuelve
 Strategy (estrategia) convierte una regla o algoritmo en algo que se puede intercambiar. Por ejemplo, distintos tipos de cliente pueden usar descuentos distintos, pero todos reciben el mismo precio y devuelven un precio calculado.
 
 La clase que necesita el resultado conoce el contrato de la estrategia, no necesariamente los detalles de cada cálculo.

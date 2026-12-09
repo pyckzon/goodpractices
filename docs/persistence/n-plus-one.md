@@ -1,6 +1,6 @@
 # N+1
 
-## Qué significa
+## Contexto: situación y problema que resuelve
 N+1 es un problema de rendimiento que ocurre cuando la aplicación hace una consulta para obtener una lista y después hace otra consulta por cada elemento de esa lista. Si trae 3 autores y consulta los libros de cada uno por separado, puede terminar con 1 consulta para autores + 3 para libros: **4 consultas en lugar de una carga planificada**. Con cientos de autores, el costo crece con ellos.
 
 El nombre no significa que siempre haya exactamente N+1 consultas: describe el patrón de una consulta inicial más consultas adicionales repetidas.

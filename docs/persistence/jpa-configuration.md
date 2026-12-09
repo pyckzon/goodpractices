@@ -1,6 +1,6 @@
 # Configuración de JPA/Hibernate
 
-## Qué significa
+## Contexto: situación y problema que resuelve
 JPA define una forma estándar de representar y guardar objetos Java en una base de datos. Hibernate es una implementación de ese estándar: convierte operaciones con entidades en consultas SQL. La configuración conecta tres piezas: el **datasource** (cómo llegar a la base), el **perfil** (qué valores corresponden al entorno) y las opciones de Hibernate.
 
 Esta demo usa H2 en memoria, así que los datos viven solo durante la ejecución local. El dialecto se detecta a partir de la conexión; no hace falta fijarlo a mano si no existe un motivo concreto.

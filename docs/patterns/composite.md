@@ -1,6 +1,6 @@
 # Composite
 
-## Qué significa
+## Contexto: situación y problema que resuelve
 Composite (composición de objetos) representa elementos y grupos con una misma interfaz. Por ejemplo, un archivo es una hoja y una carpeta contiene archivos u otras carpetas. El cliente puede pedir el tamaño a cualquiera de los dos sin escribir una regla diferente para cada tipo.
 
 La estructura suele ser un árbol: un grupo contiene hijos y cada grupo calcula su resultado combinando los resultados de esos hijos.

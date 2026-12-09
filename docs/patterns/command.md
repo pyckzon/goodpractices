@@ -1,6 +1,6 @@
 # Command
 
-## Qué significa
+## Contexto: situación y problema que resuelve
 Command (comando) representa una acción como un objeto. En el ejemplo, en vez de pedirle al botón o cliente que conozca directamente una lámpara y cómo encenderla, se le entrega una acción con un método `execute()`.
 
 Al tener una acción como objeto, también es más fácil guardarla, ponerla en una cola o registrar cuándo se ejecutó.

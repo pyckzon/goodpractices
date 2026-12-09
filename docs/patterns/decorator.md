@@ -1,6 +1,6 @@
 # Decorator
 
-## Qué significa
+## Contexto: situación y problema que resuelve
 Decorator (decorador) envuelve un objeto con otro que ofrece la misma interfaz. El envoltorio puede añadir una responsabilidad y luego delegar el trabajo al objeto envuelto. Es como agregar ingredientes a un café: el café básico sigue existiendo, y cada extra modifica el resultado sin necesitar una clase para cada combinación.
 
 ## Cómo comparar las variantes

@@ -1,6 +1,6 @@
 # Template Method
 
-## Qué significa
+## Contexto: situación y problema que resuelve
 Template Method (método plantilla) define el orden general de un proceso y deja que las subclases personalicen algunos pasos. En la demo, todos los reportes validan datos y luego los formatean; el formato puede ser CSV o JSON.
 
 Es parecido a una receta: los pasos y su orden se mantienen, aunque una parte concreta —como el ingrediente o formato— pueda cambiar.
