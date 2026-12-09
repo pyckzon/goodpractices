@@ -29,6 +29,6 @@ public class AccountService {
     }
 
     public void saveThroughSelfInvocation(long id, String name) {
-        save(id, name); // Error: llamada interna directa; no cruza el proxy que aplica @Transactional.
+        save(id, name);
     }
 }

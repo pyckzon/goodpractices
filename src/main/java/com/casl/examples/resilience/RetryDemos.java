@@ -8,7 +8,6 @@ public final class RetryDemos {
     private RetryDemos() {
     }
 
-    // Jr: limita los intentos y muestra el flujo básico sin pausas entre llamadas.
     public static final class Junior implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
@@ -22,7 +21,6 @@ public final class RetryDemos {
         }
     }
 
-    // Senior mantiene el límite y calcula backoff exponencial para no reintentar de inmediato.
     public static final class Senior implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
@@ -38,7 +36,6 @@ public final class RetryDemos {
         }
     }
 
-    // Error común: repetir una operación con efecto lateral sin una clave idempotente.
     public static final class CommonMistake implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
@@ -46,7 +43,7 @@ public final class RetryDemos {
             int attempts = 0;
             while (attempts < 2) {
                 attempts++;
-                balance += 10; // Línea del error: cada intento vuelve a cobrar aunque el primero ya produjo efecto.
+                balance += 10;
                 if (attempts == 1) {
                     output.println("El timeout ocurre después del efecto lateral; el cliente reintenta");
                 }

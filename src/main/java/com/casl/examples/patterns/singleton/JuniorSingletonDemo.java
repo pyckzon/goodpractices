@@ -4,7 +4,6 @@ import com.casl.catalog.ExampleDemo;
 
 import java.io.PrintStream;
 
-// Jr: instancia eager sencilla; se crea al cargar la clase aunque nadie la solicite.
 public final class JuniorSingletonDemo implements ExampleDemo {
     private static final JuniorSingletonDemo INSTANCE = new JuniorSingletonDemo();
 

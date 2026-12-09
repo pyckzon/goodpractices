@@ -12,7 +12,6 @@ public final class ObserverDemos {
     private ObserverDemos() {
     }
 
-    // Jr: una lista de suscriptores muestra cómo el publicador notifica a quienes esperan el evento.
     public static final class Junior implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
@@ -22,7 +21,6 @@ public final class ObserverDemos {
         }
     }
 
-    // Senior permite agregar y quitar suscriptores; evita retener listeners que ya no se necesitan.
     public static final class Senior implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
@@ -49,7 +47,6 @@ public final class ObserverDemos {
         }
     }
 
-    // Error común: publicar un evento exige recorrer todos los observadores registrados.
     public static final class CommonMistake implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
@@ -57,7 +54,7 @@ public final class ObserverDemos {
                     value -> output.println("Primero: " + value),
                     value -> output.println("Segundo: " + value)
             );
-            listeners.getFirst().accept("pedido creado"); // Línea del error: solo notifica al primero y deja sin aviso al segundo.
+            listeners.getFirst().accept("pedido creado");
             output.println("Error: notificación incompleta; solo se invocó al primer observador");
         }
     }

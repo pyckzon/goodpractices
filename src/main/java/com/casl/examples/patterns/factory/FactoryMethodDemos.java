@@ -32,7 +32,6 @@ public final class FactoryMethodDemos {
     private FactoryMethodDemos() {
     }
 
-    // Jr: un creador concreto elige el botón; el método render conserva el flujo común.
     public static final class Junior implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
@@ -40,7 +39,6 @@ public final class FactoryMethodDemos {
         }
     }
 
-    // Senior sustituye el producto creando otro Dialog, sin reescribir render().
     public static final class Senior implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
@@ -58,13 +56,12 @@ public final class FactoryMethodDemos {
         }
     }
 
-    // Error común: crear HtmlButton directamente impide variar el producto desde el creador.
     public static final class CommonMistake implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
             class DialogWithoutFactoryMethod {
                 String render() {
-                    return new HtmlButton().render(); // Línea del error: el flujo estable depende de una clase concreta.
+                    return new HtmlButton().render();
                 }
             }
             output.println("Error: el creador queda acoplado a un producto concreto = "

@@ -16,9 +16,6 @@ import com.casl.examples.patterns.factory.SimpleFactoryDemos;
 import com.casl.examples.caching.CacheDemos;
 import com.casl.examples.caching.HazelcastDemos;
 import com.casl.examples.configuration.ConfigServerDemos;
-import com.casl.examples.core.FileAccessDemos;
-import com.casl.examples.core.LoopsDemos;
-import com.casl.examples.core.ThreadsDemos;
 import com.casl.examples.observability.ObservabilityDemos;
 import com.casl.examples.persistence.JpaConfigurationDemos;
 import com.casl.examples.persistence.NPlusOneDemos;
@@ -81,18 +78,6 @@ public final class ConceptCatalog {
         );
         return new ConceptCatalog(List.of(
                 singleton,
-                concept("loops", "Bucles", "Java Core", "Repite instrucciones con límites y condiciones explícitas para recorrer datos o esperar un estado.", "docs/java-core/loops.md",
-                        variant(Perspective.JR, "Bucle for con índice y límite basado en la longitud del arreglo.", LoopsDemos.Junior::new),
-                        variant(Perspective.SENIOR, "for-each para recorrer y while cuando la condición depende del estado.", LoopsDemos.Senior::new),
-                        variant(Perspective.COMMON_MISTAKE, "Límite off-by-one que omite el último elemento.", LoopsDemos.CommonMistake::new)),
-                concept("threads", "Hilos", "Java Core", "Ejecuta tareas concurrentes y coordina su finalización con las abstracciones de Java.", "docs/java-core/threads.md",
-                        variant(Perspective.JR, "Thread con start y join para iniciar y esperar un hilo.", ThreadsDemos.Junior::new),
-                        variant(Perspective.SENIOR, "ExecutorService administra una tarea y devuelve su resultado.", ThreadsDemos.Senior::new),
-                        variant(Perspective.COMMON_MISTAKE, "Llamar run directamente ejecuta la tarea en el hilo actual.", ThreadsDemos.CommonMistake::new)),
-                concept("file-access", "Acceso a archivos", "Java Core", "Lee y escribe texto con java.nio.file, codificación explícita y recursos cerrados correctamente.", "docs/java-core/file-access.md",
-                        variant(Perspective.JR, "Files.writeString y readString para un archivo pequeño.", FileAccessDemos.Junior::new),
-                        variant(Perspective.SENIOR, "BufferedReader con try-with-resources para leer por líneas.", FileAccessDemos.Senior::new),
-                        variant(Perspective.COMMON_MISTAKE, "Asumir que un archivo existe sin manejar NoSuchFileException.", FileAccessDemos.CommonMistake::new)),
                 concept("cache", "Caché local", "Caché", "Conserva resultados derivados para reducir trabajo repetido, con decisiones explícitas de expiración e invalidación.", "docs/caching/cache.md",
                         variant(Perspective.JR, "Caché local básica con computeIfAbsent.", CacheDemos.Junior::new),
                         variant(Perspective.SENIOR, "Expiración y límite local ilustrados con entradas deterministas.", CacheDemos.Senior::new),

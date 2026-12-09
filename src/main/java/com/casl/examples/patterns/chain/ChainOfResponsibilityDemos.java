@@ -12,7 +12,6 @@ public final class ChainOfResponsibilityDemos {
     private ChainOfResponsibilityDemos() {
     }
 
-    // Jr: un manejador simple permite ver la decisión de resolver o dejar pasar la solicitud.
     public static final class Junior implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
@@ -21,7 +20,6 @@ public final class ChainOfResponsibilityDemos {
         }
     }
 
-    // Senior enlaza manejadores: cada nivel resuelve lo que puede y entrega el resto al siguiente.
     public static final class Senior implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
@@ -43,7 +41,6 @@ public final class ChainOfResponsibilityDemos {
         }
     }
 
-    // Error común: seguir la cadena incluso después de que este manejador ya encontró la respuesta.
     public static final class CommonMistake implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
@@ -56,7 +53,7 @@ public final class ChainOfResponsibilityDemos {
 
                 public String handle(int amount) {
                     String result = amount <= 10 ? "resuelto" : "no resuelto";
-                    return result + "; además " + next.handle(amount); // Error: siempre llama a next, incluso si result ya dice "resuelto".
+                    return result + "; además " + next.handle(amount);
                 }
             }
             output.println("Error: sigue propagando incluso después de resolver = "

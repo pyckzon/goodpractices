@@ -14,7 +14,6 @@ public final class StrategyDemos {
     private StrategyDemos() {
     }
 
-    // Jr: representa una política con una función sencilla que se puede pasar al cliente.
     public static final class Junior implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
@@ -23,7 +22,6 @@ public final class StrategyDemos {
         }
     }
 
-    // Senior registra varias políticas y selecciona una por tipo sin cambiar el cálculo de cada una.
     public static final class Senior implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
@@ -36,13 +34,12 @@ public final class StrategyDemos {
         }
     }
 
-    // Error común: agregar políticas al cliente obliga a modificar este método cada vez.
     public static final class CommonMistake implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
             class Checkout {
                 int total(int price, String customerType) {
-                    if (customerType.equals("member")) { // Línea del error: las reglas de selección y cálculo están acopladas al checkout.
+                    if (customerType.equals("member")) {
                         return price - 10;
                     }
                     if (customerType.equals("premium")) {

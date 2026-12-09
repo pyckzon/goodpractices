@@ -11,7 +11,6 @@ public final class BuilderDemos {
     private BuilderDemos() {
     }
 
-    // Jr: crea el registro directamente; resulta claro mientras haya pocos valores y opciones.
     public static final class Junior implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
@@ -20,7 +19,6 @@ public final class BuilderDemos {
         }
     }
 
-    // Senior usa nombres para las opciones y valida el título obligatorio antes de crear el objeto.
     public static final class Senior implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
@@ -55,11 +53,10 @@ public final class BuilderDemos {
         }
     }
 
-    // Error común: el constructor posicional permite intercambiar valores del mismo tipo sin detectarlo.
     public static final class CommonMistake implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
-            Report report = new Report("csv", "ventas", false); // Error: los campos title y format están invertidos.
+            Report report = new Report("csv", "ventas", false);
             output.println("Error: argumentos posicionales intercambiados = " + report);
         }
     }

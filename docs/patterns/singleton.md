@@ -1,27 +1,22 @@
 # Singleton
 
-## Contexto: situación y problema que resuelve
-Singleton (instancia única) intenta asegurar que una clase tenga una sola instancia dentro de una aplicación Java y ofrece una forma conocida de obtenerla. Una analogía sería una única configuración compartida dentro de un programa, aunque para configuración normalmente hay alternativas más fáciles de probar.
+El Singleton restringe una clase a una instancia compartida y ofrece un punto de acceso común. Puede ser útil para recursos que realmente tienen una única identidad dentro del proceso, pero suele ser preferible inyectar dependencias explícitas para facilitar pruebas y controlar el ciclo de vida.
 
-El alcance importa: un Singleton estático suele ser único **por proceso/JVM**, no por todos los servidores de un sistema distribuido.
+## Cuándo usarlo y cuándo evitarlo
 
-## Cómo comparar las variantes
-- **Jr:** guarda una instancia estática `eager`, que se crea cuando la clase se carga. El constructor privado impide crear otra desde fuera; es fácil de seguir, aunque la instancia se crea aunque nadie la use.
-- **Senior:** usa un `enum` de Java. La JVM ayuda a mantener una sola instancia incluso ante concurrencia y serialización. Aun así, el objeto sigue siendo global y puede dificultar pruebas.
-- **Error común:** `getInstance()` ejecuta `new Registry()` cada vez. El comentario señala esa línea: el nombre del método no hace que dos llamadas devuelvan el mismo objeto.
-
-## Cuándo usarlo o evitarlo
-- Considera el patrón si la unicidad es una regla real dentro de una JVM y el ciclo de vida del recurso es claro.
-- Evítalo como bolsa genérica para estado mutable global: las dependencias quedan ocultas y las pruebas pueden compartir estado accidentalmente.
-- Si el framework ya administra el ciclo de vida de un servicio, la inyección de dependencias suele ser una opción más fácil de sustituir y probar.
-- No lo uses para coordinar varias JVM, persistir datos ni reemplazar un servicio distribuido.
+- Considerarlo cuando la unicidad sea una regla real del dominio o del recurso dentro de una JVM.
+- Evitarlo como contenedor genérico de estado mutable global; puede ocultar dependencias, complicar pruebas y crear acoplamiento.
+- Un Singleton por proceso no coordina instancias en otras JVM ni sustituye mecanismos distribuidos.
 
 ## Errores comunes
-- **Crear una instancia por llamada:** `new Registry()` dentro de `getInstance()` produce objetos distintos.
-- **Inicialización lazy insegura:** si varios hilos inicializan al mismo tiempo y no hay sincronización correcta, pueden aparecer varias instancias.
-- **Confundir “única” con “global y segura”:** la clase aún puede tener problemas de ciclo de vida, estado mutable compartido o concurrencia.
+
+- Crear una instancia nueva dentro de `getInstance()` y creer que el nombre del método garantiza unicidad.
+- Implementar inicialización lazy sin sincronización y permitir instancias duplicadas bajo concurrencia.
+- Confundir una instancia única con una solución de configuración, persistencia o coordinación entre servicios.
 
 ## Variantes
-- **Jr:** [Singleton eager](../../src/main/java/com/casl/examples/patterns/singleton/JuniorSingletonDemo.java#L8) ([GitHub](https://github.com/pyckzon/goodpractices/blob/main/src/main/java/com/casl/examples/patterns/singleton/JuniorSingletonDemo.java#L8)).
-- **Senior:** [Singleton enum](../../src/main/java/com/casl/examples/patterns/singleton/SeniorSingletonDemo.java#L8) ([GitHub](https://github.com/pyckzon/goodpractices/blob/main/src/main/java/com/casl/examples/patterns/singleton/SeniorSingletonDemo.java#L8)).
-- **Error común:** [fábrica que crea instancias repetidas](../../src/main/java/com/casl/examples/patterns/singleton/CommonMistakeSingletonDemo.java#L8) ([GitHub](https://github.com/pyckzon/goodpractices/blob/main/src/main/java/com/casl/examples/patterns/singleton/CommonMistakeSingletonDemo.java#L8)).
+Código en GitHub: [Jr](https://github.com/pyckzon/goodpractices/blob/main/src/main/java/com/casl/examples/patterns/singleton/JuniorSingletonDemo.java#L7), [Senior](https://github.com/pyckzon/goodpractices/blob/main/src/main/java/com/casl/examples/patterns/singleton/SeniorSingletonDemo.java#L7), [Error común](https://github.com/pyckzon/goodpractices/blob/main/src/main/java/com/casl/examples/patterns/singleton/CommonMistakeSingletonDemo.java#L7).
+
+- **Jr:** [Singleton eager](../../src/main/java/com/casl/examples/patterns/singleton/JuniorSingletonDemo.java#L7) usa una instancia estática inicializada al cargar la clase; es simple, aunque siempre se crea.
+- **Senior:** [Singleton enum](../../src/main/java/com/casl/examples/patterns/singleton/SeniorSingletonDemo.java#L7) aprovecha garantías del lenguaje frente a concurrencia y serialización; sigue siendo estado global y no siempre es la mejor elección.
+- **Error común:** [Fábrica que crea instancias repetidas](../../src/main/java/com/casl/examples/patterns/singleton/CommonMistakeSingletonDemo.java#L7) muestra que el nombre `getInstance` no implementa por sí solo el patrón.

@@ -48,7 +48,7 @@ public class TransactionDemoConfiguration {
         factory.setPersistenceUnitName("transaction-demo");
         factory.setJpaVendorAdapter(new HibernateJpaVendorAdapter());
         factory.setJpaPropertyMap(Map.of(
-                "hibernate.hbm2ddl.auto", environment.getRequiredProperty("demo.jpa.ddl-auto"), // Error común: create en una base compartida puede borrar tablas.
+                "hibernate.hbm2ddl.auto", environment.getRequiredProperty("demo.jpa.ddl-auto"),
                 "hibernate.show_sql", environment.getRequiredProperty("demo.jpa.show-sql"),
                 "hibernate.format_sql", "false",
                 "hibernate.jdbc.time_zone", environment.getRequiredProperty("demo.jpa.jdbc-time-zone"),

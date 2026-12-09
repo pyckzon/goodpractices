@@ -8,7 +8,6 @@ public final class EncapsulationDemos {
     private EncapsulationDemos() {
     }
 
-    // Jr: mantiene privado el saldo y acepta depósitos positivos mediante una operación.
     public static final class Junior implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
@@ -31,7 +30,6 @@ public final class EncapsulationDemos {
         }
     }
 
-    // Senior hace explícita la regla inválida y también detecta desbordamientos al sumar.
     public static final class Senior implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
@@ -55,12 +53,11 @@ public final class EncapsulationDemos {
         }
     }
 
-    // Error común: el campo público permite que cualquier código salte las reglas de la cuenta.
     public static final class CommonMistake implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
             class Account {
-                int balance; // Línea del error: cualquier consumidor puede asignar aquí un saldo inválido.
+                int balance;
             }
             Account account = new Account();
             account.balance = -25;

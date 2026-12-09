@@ -12,31 +12,28 @@ public final class HazelcastDemos {
     private HazelcastDemos() {
     }
 
-    // Jr: crea un miembro embebido con la configuración local segura y usa un mapa distribuido.
     public static final class Junior implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
-            runLocalMember(output, "miembro embebido", false);
+            runLocalMember(output, "miembro embebido");
         }
     }
 
-    // Senior verifica explícitamente la configuración loopback que también se aplica de forma segura en Jr.
     public static final class Senior implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
-            runLocalMember(output, "miembro loopback con descubrimiento externo deshabilitado", true);
+            runLocalMember(output, "miembro loopback con descubrimiento externo deshabilitado");
         }
     }
 
-    // Error común: olvidar el cierre del miembro; aquí no se filtran recursos para mantener segura la demo.
     public static final class CommonMistake implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
-            output.println("Error común: no cerrar el miembro deja hilos y sockets activos; esta demo siempre lo cierra."); // El error sería omitir finally y member.shutdown() dentro del helper.
+            output.println("Error común: no cerrar el miembro deja hilos y sockets activos; esta demo siempre lo cierra.");
         }
     }
 
-    private static void runLocalMember(PrintStream output, String description, boolean verifyLoopback) {
+    private static void runLocalMember(PrintStream output, String description) {
         Config config = new Config();
         config.setClusterName("didactic-" + UUID.randomUUID());
         config.setProperty("hazelcast.phone.home.enabled", "false");
@@ -45,9 +42,6 @@ public final class HazelcastDemos {
         config.getNetworkConfig().getJoin().getAutoDetectionConfig().setEnabled(false);
         config.getNetworkConfig().getJoin().getMulticastConfig().setEnabled(false);
         config.getNetworkConfig().getJoin().getTcpIpConfig().setEnabled(false);
-        if (verifyLoopback && !config.getNetworkConfig().getInterfaces().getInterfaces().contains("127.0.0.1")) {
-            throw new IllegalStateException("El miembro debe limitarse a loopback");
-        }
 
         HazelcastInstance member = Hazelcast.newHazelcastInstance(config);
         try {

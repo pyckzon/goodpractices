@@ -34,7 +34,6 @@ public final class StateDemos {
     private StateDemos() {
     }
 
-    // Jr: muestra una transición sencilla de pendiente a pagado sin separar aún el estado en otro objeto.
     public static final class Junior implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
@@ -43,7 +42,6 @@ public final class StateDemos {
         }
     }
 
-    // Senior guarda el estado dentro de Order y delega en él la transición, evitando condiciones dispersas.
     public static final class Senior implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
@@ -65,14 +63,13 @@ public final class StateDemos {
         }
     }
 
-    // Error común: dos booleanos independientes permiten combinaciones que el dominio prohíbe.
     public static final class CommonMistake implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
             boolean paid = false;
             boolean cancelled = false;
             paid = true;
-            cancelled = true; // Línea del error: el pedido queda pagado y cancelado a la vez.
+            cancelled = true;
             output.println("Error: flags permiten estados contradictorios = " + (paid && cancelled));
         }
     }

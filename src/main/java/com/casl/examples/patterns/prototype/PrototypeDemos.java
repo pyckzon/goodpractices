@@ -20,7 +20,6 @@ public final class PrototypeDemos {
     private PrototypeDemos() {
     }
 
-    // Jr: copia los campos, pero conserva la referencia a roles para mostrar una copia superficial.
     public static final class Junior implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
@@ -31,7 +30,6 @@ public final class PrototypeDemos {
         }
     }
 
-    // Senior crea una lista nueva; como sus elementos son String inmutables, basta una copia de la lista.
     public static final class Senior implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
@@ -42,12 +40,11 @@ public final class PrototypeDemos {
         }
     }
 
-    // Error común: asignar el prototipo a otra variable no crea una instancia nueva.
     public static final class CommonMistake implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
             Profile original = new Profile("Ana", new ArrayList<>(List.of("reader")));
-            Profile copy = original; // Línea del error: copy y original apuntan al mismo objeto.
+            Profile copy = original;
             copy.roles.add("editor");
             output.println("Error: el supuesto prototipo es el mismo objeto = " + (copy == original));
         }

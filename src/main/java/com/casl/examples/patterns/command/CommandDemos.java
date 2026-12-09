@@ -30,7 +30,6 @@ public final class CommandDemos {
     private CommandDemos() {
     }
 
-    // Jr: encapsula la acción en un comando para que el invocador solo conozca execute().
     public static final class Junior implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
@@ -41,7 +40,6 @@ public final class CommandDemos {
         }
     }
 
-    // Senior añade un historial y una acción compensatoria; esta demo no es un historial durable.
     public static final class Senior implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
@@ -55,12 +53,11 @@ public final class CommandDemos {
         }
     }
 
-    // Error común: el cliente llama al receptor directamente y no puede sustituir ni registrar la acción.
     public static final class CommonMistake implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
             Light light = new Light();
-            light.switchOn(); // Línea del error: el cliente queda acoplado a Light en lugar de invocar un Command.
+            light.switchOn();
             output.println("Error: el invocador depende directamente del receptor = " + light.isOn());
         }
     }

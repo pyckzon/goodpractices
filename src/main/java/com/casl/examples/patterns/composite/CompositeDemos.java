@@ -29,7 +29,6 @@ public final class CompositeDemos {
     private CompositeDemos() {
     }
 
-    // Jr: una hoja y un grupo comparten cost(), así el cliente no necesita distinguirlos.
     public static final class Junior implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
@@ -40,7 +39,6 @@ public final class CompositeDemos {
         }
     }
 
-    // Senior incluye grupos dentro de otros grupos para representar un árbol de profundidad variable.
     public static final class Senior implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
@@ -54,13 +52,12 @@ public final class CompositeDemos {
         }
     }
 
-    // Error común: comprobar el tipo concreto rompe el tratamiento uniforme de hojas y grupos.
     public static final class CommonMistake implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
             Node node = new Item(10);
             int total;
-            if (node instanceof Item item) { // Línea del error: el cliente conoce la clase concreta y pierde el contrato Node.
+            if (node instanceof Item item) {
                 total = item.cost();
             } else {
                 total = 0;

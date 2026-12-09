@@ -8,7 +8,6 @@ public final class CompositionDemos {
     private CompositionDemos() {
     }
 
-    // Jr: el auto contiene un motor concreto y delega en él la acción de arrancar.
     public static final class Junior implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
@@ -28,7 +27,6 @@ public final class CompositionDemos {
         }
     }
 
-    // Senior depende de una interfaz para poder cambiar el motor sin modificar Car.
     public static final class Senior implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
@@ -55,11 +53,10 @@ public final class CompositionDemos {
         }
     }
 
-    // Error común: heredar solo para reutilizar código, aunque Car no pueda sustituir a una lista.
     public static final class CommonMistake implements ExampleDemo {
         @Override
         public void run(PrintStream output) {
-            class Car extends java.util.ArrayList<Object> { // Error: un automóvil no cumple el contrato de una lista.
+            class Car extends java.util.ArrayList<Object> {
                 String start() {
                     return "auto";
                 }
