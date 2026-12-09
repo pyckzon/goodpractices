@@ -17,6 +17,14 @@ En la CLI, selecciona una categoría y un concepto para consultar su ficha. Al e
 
 Los enlaces de código apuntan a la rama `main` del repositorio. Cada ficha también contiene enlaces a sus implementaciones.
 
+### Java Core
+
+| Concepto | Ficha | Jr | Senior | Error común |
+|---|---|---|---|---|
+| Bucles | [Ficha](docs/java-core/loops.md) | [Código](https://github.com/pyckzon/goodpractices/blob/main/src/main/java/com/casl/examples/core/LoopsDemos.java#L12) | [Código](https://github.com/pyckzon/goodpractices/blob/main/src/main/java/com/casl/examples/core/LoopsDemos.java#L25) | [Código](https://github.com/pyckzon/goodpractices/blob/main/src/main/java/com/casl/examples/core/LoopsDemos.java#L44) |
+| Hilos | [Ficha](docs/java-core/threads.md) | [Código](https://github.com/pyckzon/goodpractices/blob/main/src/main/java/com/casl/examples/core/ThreadsDemos.java#L16) | [Código](https://github.com/pyckzon/goodpractices/blob/main/src/main/java/com/casl/examples/core/ThreadsDemos.java#L35) | [Código](https://github.com/pyckzon/goodpractices/blob/main/src/main/java/com/casl/examples/core/ThreadsDemos.java#L53) |
+| Acceso a archivos | [Ficha](docs/java-core/file-access.md) | [Código](https://github.com/pyckzon/goodpractices/blob/main/src/main/java/com/casl/examples/core/FileAccessDemos.java#L19) | [Código](https://github.com/pyckzon/goodpractices/blob/main/src/main/java/com/casl/examples/core/FileAccessDemos.java#L36) | [Código](https://github.com/pyckzon/goodpractices/blob/main/src/main/java/com/casl/examples/core/FileAccessDemos.java#L58) |
+
 ### Caché
 
 | Concepto | Ficha | Jr | Senior | Error común |

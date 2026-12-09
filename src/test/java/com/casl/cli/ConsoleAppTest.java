@@ -33,7 +33,7 @@ class ConsoleAppTest {
     void navigatesToSingletonDocumentationAndRunsSelectedVariant() {
         ByteArrayOutputStream bytes = new ByteArrayOutputStream();
         try (PrintStream output = new PrintStream(bytes, true, StandardCharsets.UTF_8);
-             Scanner input = new Scanner("4\n1\n1\n1\n0\n0\n0\n")) {
+             Scanner input = new Scanner("5\n1\n1\n1\n0\n0\n0\n")) {
             new ConsoleApp(ConceptCatalog.defaultCatalog(), input, output, Path.of(".")).run();
         }
 
@@ -81,7 +81,7 @@ class ConsoleAppTest {
     void cliDisplaysColoredDocumentationAndSelectedSource() {
         ByteArrayOutputStream bytes = new ByteArrayOutputStream();
         try (PrintStream output = new PrintStream(bytes, true, StandardCharsets.UTF_8);
-             Scanner input = new Scanner("4\n1\n1\n0\n0\n0\n")) {
+             Scanner input = new Scanner("5\n1\n1\n0\n0\n0\n")) {
             new ConsoleApp(ConceptCatalog.defaultCatalog(), input, output, Path.of("."), true).run();
         }
 
@@ -95,7 +95,7 @@ class ConsoleAppTest {
     void showsContextThenJrAndSeniorCodeBeforeCommonMistakeExplanation() {
         ByteArrayOutputStream bytes = new ByteArrayOutputStream();
         try (PrintStream output = new PrintStream(bytes, true, StandardCharsets.UTF_8);
-             Scanner input = new Scanner("4\n1\n1\n0\n2\n0\n3\n0\n0\n0\n0\n")) {
+             Scanner input = new Scanner("5\n1\n1\n0\n2\n0\n3\n0\n0\n0\n0\n")) {
             new ConsoleApp(ConceptCatalog.defaultCatalog(), input, output, Path.of(".")).run();
         }
 
@@ -128,7 +128,7 @@ class ConsoleAppTest {
     void navigatesBackFromSourceToVariantConceptAndCategory() {
         ByteArrayOutputStream bytes = new ByteArrayOutputStream();
         try (PrintStream output = new PrintStream(bytes, true, StandardCharsets.UTF_8);
-             Scanner input = new Scanner("4\n1\n1\n0\n0\n0\n")) {
+             Scanner input = new Scanner("5\n1\n1\n0\n0\n0\n")) {
             new ConsoleApp(ConceptCatalog.defaultCatalog(), input, output, Path.of(".")).run();
         }
 
